@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+data/*.db
+docs/evidence/*.png
+k8s
+monitoring
+tests

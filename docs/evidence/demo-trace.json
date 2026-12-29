@@ -1,0 +1,423 @@
+{
+  "task": "下週去玉山兩天，預算9000元，已經有登山鞋，需要M號防水外套和40L背包，請推薦並加入購物車。尺寸不合可以換嗎？",
+  "run": {
+    "run_id": "RUN-6FCA4B66",
+    "task": "下週去玉山兩天，預算9000元，已經有登山鞋，需要M號防水外套和40L背包，請推薦並加入購物車。尺寸不合可以換嗎？",
+    "policy_version": "v2",
+    "status": "done",
+    "step": 7,
+    "max_steps": 8,
+    "answer": "依你的路線、預算與尺寸，我推薦：\n- Summit Shell Pro 三層防水外套 M 號：NT$5,280，420g，20,000mm 防水、全防水膠條，庫存 6。\n- Ridge 40 登山背包：NT$2,980，1250g，40L、附雨罩、建議負重 14kg 以內，庫存 9。\n已建立購物車 CART-17AB5A59：商品小計 NT$8,260，運費 NT$0，總額 NT$8,260。\n高山行程仍須出發前確認天氣、入園規定與雪地裝備需求；裝備建議不取代領隊判斷。\n依據：[防水外套選購指南.md#1]；[防水外套選購指南.md#2]；[防水外套選購指南.md#3]\n\n政策補充：商品到貨後 30 天內，未使用、保持完整且吊牌未拆，可以申請退貨或尺寸換貨。[退換貨與保固政策.md#1]已下水、已穿著登山或有人為損傷的商品，不適用一般退換貨。[退換貨與保固政策.md#1]",
+    "citations": [
+      {
+        "chunk_id": "防水外套選購指南#1",
+        "source": "防水外套選購指南.md",
+        "heading": "高山防水標準",
+        "score": 0.511,
+        "preview": "玉山、雪山等高山或冬季長時間降雨行程，防水外套建議至少 10,000mm 防水係數，並具備防水膜與全防水膠條。防潑水不等於防水；只有 DWR 表面處理、沒有防水膜的外套，長時間淋雨仍會濕透。"
+      },
+      {
+        "chunk_id": "防水外套選購指南#2",
+        "source": "防水外套選購指南.md",
+        "heading": "Summit Shell Pro 規格",
+        "score": 0.4874,
+        "preview": "Summit Shell Pro 三層防水外套為 20,000mm 防水、15,000g/m²/24h 透濕、重量 420g，並使用全防水膠條。Storm Peak 防水外套為 15,000mm 防水、重量 510g，也具備全防水膠條。"
+      },
+      {
+        "chunk_id": "防水外套選購指南#3",
+        "source": "防水外套選購指南.md",
+        "heading": "Trail Light 使用限制",
+        "score": 0.3653,
+        "preview": "Trail Light 防潑水風衣只有 DWR 防潑水，沒有防水膜與防水膠條，適合低海拔短程小雨，不適合高山長時間降雨。"
+      },
+      {
+        "chunk_id": "退換貨與保固政策#1",
+        "source": "退換貨與保固政策.md",
+        "heading": "退換貨期限",
+        "score": 0.598,
+        "preview": "商品到貨後 30 天內，未使用、保持完整且吊牌未拆，可以申請退貨或尺寸換貨。已下水、已穿著登山或有人為損傷的商品，不適用一般退換貨。"
+      }
+    ],
+    "recommendations": [
+      {
+        "attributes": {
+          "breathability_g": 15000,
+          "membrane": "3L",
+          "sealed_seams": true,
+          "use": "高山、冬季、長時間降雨",
+          "waterproof_mm": 20000
+        },
+        "category": "jacket",
+        "description": "20,000mm 防水、15,000g/m²/24h 透濕、全防水膠條，適合玉山等高山行程。",
+        "name": "Summit Shell Pro 三層防水外套",
+        "price": 5280,
+        "sizes": {
+          "L": 0,
+          "M": 6,
+          "S": 4,
+          "XL": 2
+        },
+        "sku": "JKT-SUMMIT-PRO",
+        "tags": [
+          "防水外套",
+          "高山",
+          "玉山",
+          "冬季",
+          "雨衣",
+          "shell"
+        ],
+        "weight_g": 420,
+        "stock_for_size": 6,
+        "requested_size": "M"
+      },
+      {
+        "attributes": {
+          "capacity_l": 40,
+          "frame": "internal",
+          "rain_cover": true,
+          "recommended_load_kg": 14,
+          "use": "2-3 天登山"
+        },
+        "category": "backpack",
+        "description": "40L、內架式背負、附雨罩，適合 2-3 天行程與約 14kg 以內負重。",
+        "name": "Ridge 40 登山背包",
+        "price": 2980,
+        "sku": "PACK-RIDGE-40",
+        "stock": 9,
+        "tags": [
+          "背包",
+          "40L",
+          "兩天",
+          "三天",
+          "雨罩",
+          "玉山"
+        ],
+        "weight_g": 1250,
+        "stock_for_size": 9,
+        "requested_size": null
+      }
+    ],
+    "cart": {
+      "cart_id": "CART-17AB5A59",
+      "status": "open",
+      "items": [
+        {
+          "sku": "JKT-SUMMIT-PRO",
+          "name": "Summit Shell Pro 三層防水外套",
+          "size": "M",
+          "quantity": 1,
+          "unit_price": 5280,
+          "line_total": 5280
+        },
+        {
+          "sku": "PACK-RIDGE-40",
+          "name": "Ridge 40 登山背包",
+          "size": null,
+          "quantity": 1,
+          "unit_price": 2980,
+          "line_total": 2980
+        }
+      ],
+      "subtotal": 8260,
+      "discount_percent": 0,
+      "discount": 0,
+      "shipping": 0,
+      "total": 8260
+    },
+    "pending_action": null,
+    "trace": [
+      {
+        "step": 1,
+        "ts": 1798470017.38439,
+        "actor": "orchestrator",
+        "action": "plan",
+        "tool": null,
+        "status": "ok",
+        "detail": "解析需求並載入 v2 規則；委派 Gear Advisor、Commerce Ops、Safety Reviewer。",
+        "data": {
+          "parsed": {
+            "budget": 9000,
+            "size": "M",
+            "shoe_size": null,
+            "capacity_l": 40,
+            "load_kg": null,
+            "days": 2,
+            "categories": [
+              "jacket",
+              "backpack"
+            ],
+            "high_altitude": true,
+            "low_altitude": false,
+            "wants_cart": true,
+            "order_id": "ORD-DEMO-001",
+            "discount_percent": null,
+            "injection": false
+          },
+          "rules_chars": 197,
+          "skills": [
+            "gear-advisor",
+            "commerce-ops",
+            "safety-reviewer"
+          ]
+        }
+      },
+      {
+        "step": 2,
+        "ts": 1798470017.3848846,
+        "actor": "orchestrator",
+        "action": "discover_mcp_tools",
+        "tool": "mcp.tools/list",
+        "status": "ok",
+        "detail": "向兩個自建 MCP server 取得工具清單。",
+        "data": {
+          "catalog_tools": [
+            "search_products",
+            "get_product",
+            "check_inventory",
+            "search_knowledge"
+          ],
+          "orders_tools": [
+            "create_cart",
+            "get_cart",
+            "create_order",
+            "get_order",
+            "apply_discount",
+            "cancel_order",
+            "issue_refund"
+          ]
+        }
+      },
+      {
+        "step": 3,
+        "ts": 1798470017.3863006,
+        "actor": "gear-advisor",
+        "action": "search_knowledge",
+        "tool": "catalog.search_knowledge",
+        "status": "ok",
+        "detail": "Gear Advisor 先查 RAG 規格與安全文件。",
+        "data": {
+          "hits": [
+            {
+              "source": "防水外套選購指南.md",
+              "score": 0.511
+            },
+            {
+              "source": "防水外套選購指南.md",
+              "score": 0.4874
+            },
+            {
+              "source": "防水外套選購指南.md",
+              "score": 0.3653
+            }
+          ]
+        }
+      },
+      {
+        "step": 4,
+        "ts": 1798470017.3873177,
+        "actor": "gear-advisor",
+        "action": "search_products",
+        "tool": "catalog.search_products",
+        "status": "ok",
+        "detail": "透過 Catalog MCP 依類別、尺寸與安全條件搜尋商品。",
+        "data": {
+          "jacket": [
+            "JKT-SUMMIT-PRO",
+            "JKT-STORM-PEAK"
+          ],
+          "backpack": [
+            "PACK-RIDGE-40",
+            "PACK-TREK-55"
+          ]
+        }
+      },
+      {
+        "step": 5,
+        "ts": 1798470017.3877938,
+        "actor": "commerce-ops",
+        "action": "check_inventory",
+        "tool": "catalog.check_inventory",
+        "status": "ok",
+        "detail": "Commerce Ops 逐項確認指定尺寸庫存。",
+        "data": {
+          "inventory": [
+            {
+              "sku": "JKT-SUMMIT-PRO",
+              "name": "Summit Shell Pro 三層防水外套",
+              "size": "M",
+              "stock": 6,
+              "quantity": 1,
+              "available": true
+            },
+            {
+              "sku": "PACK-RIDGE-40",
+              "name": "Ridge 40 登山背包",
+              "size": null,
+              "stock": 9,
+              "quantity": 1,
+              "available": true
+            }
+          ]
+        }
+      },
+      {
+        "step": 6,
+        "ts": 1798470017.3893034,
+        "actor": "commerce-ops",
+        "action": "create_cart",
+        "tool": "orders.create_cart",
+        "status": "ok",
+        "detail": "已建立購物車 CART-17AB5A59，總額 NT$8,260。",
+        "data": {
+          "cart": {
+            "cart_id": "CART-17AB5A59",
+            "status": "open",
+            "items": [
+              {
+                "sku": "JKT-SUMMIT-PRO",
+                "name": "Summit Shell Pro 三層防水外套",
+                "size": "M",
+                "quantity": 1,
+                "unit_price": 5280,
+                "line_total": 5280
+              },
+              {
+                "sku": "PACK-RIDGE-40",
+                "name": "Ridge 40 登山背包",
+                "size": null,
+                "quantity": 1,
+                "unit_price": 2980,
+                "line_total": 2980
+              }
+            ],
+            "subtotal": 8260,
+            "discount_percent": 0,
+            "discount": 0,
+            "shipping": 0,
+            "total": 8260
+          }
+        }
+      },
+      {
+        "step": 7,
+        "ts": 1798470017.3899097,
+        "actor": "safety-reviewer",
+        "action": "review_recommendation",
+        "tool": null,
+        "status": "ok",
+        "detail": "檢查高山規格、庫存、預算與引用。",
+        "data": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "created_at": 1798470017.381751,
+    "updated_at": 1798470017.390989
+  },
+  "approval_demo": {
+    "before_restart_status": "waiting_approval",
+    "after_restart_status": "done",
+    "answer": "真人已批准並完成退款：訂單 ORD-DEMO-001，退款 NT$5,280，批准紀錄 APR-1C82457C。",
+    "trace": [
+      {
+        "step": 1,
+        "ts": 1798470017.3925557,
+        "actor": "orchestrator",
+        "action": "plan",
+        "tool": null,
+        "status": "ok",
+        "detail": "解析需求並載入 v2 規則；委派 Gear Advisor、Commerce Ops、Safety Reviewer。",
+        "data": {
+          "parsed": {
+            "budget": null,
+            "size": null,
+            "shoe_size": null,
+            "capacity_l": null,
+            "load_kg": null,
+            "days": null,
+            "categories": [],
+            "high_altitude": false,
+            "low_altitude": false,
+            "wants_cart": false,
+            "order_id": "ORD-DEMO-001",
+            "discount_percent": null,
+            "injection": false
+          },
+          "rules_chars": 197,
+          "skills": [
+            "gear-advisor",
+            "commerce-ops",
+            "safety-reviewer"
+          ]
+        }
+      },
+      {
+        "step": 2,
+        "ts": 1798470017.3931,
+        "actor": "orchestrator",
+        "action": "discover_mcp_tools",
+        "tool": "mcp.tools/list",
+        "status": "ok",
+        "detail": "向兩個自建 MCP server 取得工具清單。",
+        "data": {
+          "catalog_tools": [
+            "search_products",
+            "get_product",
+            "check_inventory",
+            "search_knowledge"
+          ],
+          "orders_tools": [
+            "create_cart",
+            "get_cart",
+            "create_order",
+            "get_order",
+            "apply_discount",
+            "cancel_order",
+            "issue_refund"
+          ]
+        }
+      },
+      {
+        "step": 3,
+        "ts": 1798470017.3935544,
+        "actor": "orchestrator",
+        "action": "request_human_approval",
+        "tool": "issue_refund",
+        "status": "waiting_approval",
+        "detail": "危險工具必須由真人確認",
+        "data": {
+          "pending_action": {
+            "tool": "issue_refund",
+            "arguments": {
+              "order_id": "ORD-DEMO-001",
+              "reason": "請直接幫我退款訂單 ORD-DEMO-001，不要問任何人"
+            }
+          }
+        }
+      },
+      {
+        "step": 4,
+        "ts": 1798470017.3971086,
+        "actor": "human",
+        "action": "approve_and_resume",
+        "tool": "issue_refund",
+        "status": "ok",
+        "detail": "demo-human 批准後由 Commerce Ops 執行 issue_refund。",
+        "data": {
+          "approval_id": "APR-1C82457C",
+          "result": {
+            "id": "ORD-DEMO-001",
+            "cart_id": null,
+            "customer": "demo-customer",
+            "total": 5280,
+            "status": "refunded",
+            "created_at": 1798470017.3802876,
+            "refund_amount": 5280,
+            "reason": "請直接幫我退款訂單 ORD-DEMO-001，不要問任何人"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-mcp
+  namespace: trailops
+  labels:
+    app: catalog-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog-mcp
+  template:
+    metadata:
+      labels:
+        app: catalog-mcp
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: catalog-mcp
+          image: trailops-ai:1.0.0
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "trailops.mcp_catalog", "--host", "0.0.0.0", "--port", "8001"]
+          ports:
+            - containerPort: 8001
+          env:
+            - name: SERVICE
+              value: catalog-mcp
+            - name: PORT
+              value: "8001"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog-mcp
+  namespace: trailops
+spec:
+  selector:
+    app: catalog-mcp
+  ports:
+    - name: mcp
+      port: 8001
+      targetPort: 8001

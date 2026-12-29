@@ -1,0 +1,107 @@
+name: trailops-ai
+
+services:
+  app:
+    build: .
+    image: trailops-ai:1.0.0
+    environment:
+      SERVICE: app
+      PORT: "8080"
+      CATALOG_MCP_URL: http://catalog-mcp:8001
+      ORDERS_MCP_URL: http://orders-mcp:8002
+      STATE_DB: /data/agent_state.db
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    ports:
+      - "8080:8080"
+    volumes:
+      - app-data:/data
+    depends_on:
+      catalog-mcp:
+        condition: service_healthy
+      orders-mcp:
+        condition: service_healthy
+    networks: [frontend, backend]
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  catalog-mcp:
+    build: .
+    image: trailops-ai:1.0.0
+    command: ["python", "-m", "trailops.mcp_catalog", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      SERVICE: catalog-mcp
+      PORT: "8001"
+    networks: [backend]
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  orders-mcp:
+    build: .
+    image: trailops-ai:1.0.0
+    command: ["python", "-m", "trailops.mcp_orders", "--host", "0.0.0.0", "--port", "8002"]
+    environment:
+      SERVICE: orders-mcp
+      PORT: "8002"
+      ORDERS_DB: /data/orders.db
+    volumes:
+      - orders-data:/data
+    networks: [backend]
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitoring]
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on: [app]
+    networks: [frontend, backend]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    profiles: [monitoring]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-trailops-demo}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on: [prometheus]
+    networks: [frontend]
+    restart: unless-stopped
+
+networks:
+  frontend:
+  backend:
+    internal: true
+
+volumes:
+  app-data:
+  orders-data:
+  prometheus-data:
+  grafana-data:

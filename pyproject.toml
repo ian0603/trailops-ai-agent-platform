@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trailops-ai-agent-platform"
+version = "1.0.0"
+description = "Self-improving enterprise AI agent platform for hiking e-commerce"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+trailops = "trailops.app:main"
+trailops-demo = "trailops.demo:main"
+trailops-eval = "trailops.eval:main"
+
+[tool.setuptools.packages.find]
+include = ["trailops*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

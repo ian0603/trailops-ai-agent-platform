@@ -1,0 +1,97 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-mcp
+  namespace: trailops
+  labels:
+    app: orders-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orders-mcp
+  template:
+    metadata:
+      labels:
+        app: orders-mcp
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: orders-mcp
+          image: trailops-ai:1.0.0
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "trailops.mcp_orders", "--host", "0.0.0.0", "--port", "8002"]
+          ports:
+            - containerPort: 8002
+          env:
+            - name: SERVICE
+              value: orders-mcp
+            - name: PORT
+              value: "8002"
+          envFrom:
+            - configMapRef:
+                name: trailops-config
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8002
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8002
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: orders-data
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-mcp
+  namespace: trailops
+spec:
+  selector:
+    app: orders-mcp
+  ports:
+    - name: mcp
+      port: 8002
+      targetPort: 8002
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: orders-data
+  namespace: trailops
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi

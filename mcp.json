@@ -1,0 +1,1 @@
+{"servers":{"trailops-catalog":{"args":["-m","trailops.mcp_catalog","--stdio"],"command":"python","url":"http://localhost:8001/mcp"},"trailops-orders":{"args":["-m","trailops.mcp_orders","--stdio"],"command":"python","url":"http://localhost:8002/mcp"}}}

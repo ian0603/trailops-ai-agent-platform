@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: trailops-config
+  namespace: trailops
+data:
+  CATALOG_MCP_URL: http://catalog-mcp:8001
+  ORDERS_MCP_URL: http://orders-mcp:8002
+  STATE_DB: /data/agent_state.db
+  ORDERS_DB: /data/orders.db
