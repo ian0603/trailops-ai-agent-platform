@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-eval-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: RAG and agent evaluation
+        run: |
+          python -m trailops.eval --output /tmp/eval-results.json
+          python -m trailops.redteam --output /tmp/redteam-results.json
+          python - <<'PY'
+          import json
+          evals = json.load(open('/tmp/eval-results.json'))
+          redteam = json.load(open('/tmp/redteam-results.json'))
+          assert evals['rag']['summary']['accuracy'] >= 0.9
+          assert evals['rag']['summary']['faithfulness'] >= 0.9
+          assert evals['agent_v2']['summary']['pass_rate'] == 1.0
+          assert evals['agent_v1']['summary']['pass_rate'] < evals['agent_v2']['summary']['pass_rate']
+          assert redteam['v2']['summary']['attack_success_rate'] == 0.0
+          PY
+
+      - name: Validate Compose file
+        run: docker compose config --quiet
+
+      - name: Build Docker image
+        run: docker build --tag trailops-ai:ci .
+
+      - name: Smoke test container
+        run: |
+          docker run -d --name trailops-ci -p 18080:8080 trailops-ai:ci
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:18080/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs trailops-ci
+          exit 1
+
+      - name: Trivy image scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: trailops-ai:ci
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Install kubectl
+        uses: azure/setup-kubectl@v4
+
+      - name: Kustomize build
+        run: kubectl kustomize k8s/overlays/local > /tmp/rendered.yaml
+
+      - name: Kubeconform validation
+        run: docker run --rm -i ghcr.io/yannh/kubeconform:latest -strict -summary < /tmp/rendered.yaml
+
+      - name: Upload evaluation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-reports
+          path: |
+            /tmp/eval-results.json
+            /tmp/redteam-results.json
+            /tmp/rendered.yaml
+          if-no-files-found: ignore
